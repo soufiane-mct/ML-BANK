@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankShield Pro | Advanced Morocco Fraud Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-virus"></i> BANKSHIELD <span style="font-weight: 300;">PRO</span>
+            </div>
+            <div class="user-info">
+                <span style="color: #888; font-size: 0.9rem;">Schema: <strong>V2.0-Professional</strong></span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Total Scanned</h3>
+                <div class="stat" id="total-scanned">0</div>
+            </div>
+            <div class="card">
+                <h3>Critical Alerts</h3>
+                <div class="stat" id="flagged-count" style="color: var(--danger);">0</div>
+            </div>
+            <div class="card">
+                <h3>Risk Exposure</h3>
+                <div class="stat" id="risk-exposure" style="color: #ffcc00;">0 MAD</div>
+            </div>
+        </div>
+
+        <div class="upload-section" id="drop-zone">
+            <i class="fa-solid fa-microchip"></i>
+            <h2>Deep Analysis Engine</h2>
+            <p>Upload your professional transaction dataset (CSV/JSON) to run the AI heuristics.</p>
+            <input type="file" id="file-input" hidden accept=".csv,.json">
+            <button class="btn" onclick="document.getElementById('file-input').click()" style="margin-top: 1rem;">Process Dataset</button>
+            <div id="status-msg"></div>
+        </div>
+
+        <div class="transaction-list">
+            <div style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 1.2rem;">Detailed Risk Analysis Feed</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alert ID</th>
+                        <th>Client Profil</th>
+                        <th>Operation</th>
+                        <th>Details</th>
+                        <th>Amount</th>
+                        <th>Risk Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-table-body">
+                    <!-- Data will be injected here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
